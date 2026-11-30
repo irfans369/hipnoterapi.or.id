@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
+<meta name="robots" content="noindex, follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formulir Pendaftaran Pelatihan Privat – DARMA Hipnoterapi</title>
@@ -207,7 +208,7 @@ function tpl(d,x){
 <div class="nom">${x.w?"Nominal":"Nominal yang dibayar"}<b>${x.p?rp(x.p):"Diinformasikan admin"}</b></div>
 <p>${x.w?x.pn:d.bayar==="Cash"?"Anda memilih membayar tunai. Admin akan menginformasikan lokasi dan waktu pembayaran. Jika ingin beralih ke transfer, gunakan rekening di atas.":"Mohon transfer sesuai nominal di atas. Setelah transfer, kirim foto bukti transfer beserta bukti pendaftaran ini ke admin lewat WhatsApp agar pembayaran Anda segera kami catat."}</p></div>
 <h3>Langkah berikutnya</h3><ol><li>${x.w?x.s1:d.bayar==="Cash"?"Siapkan pembayaran tunai sesuai nominal program.":"Transfer ke rekening BCA di atas."}</li><li>Kirim bukti pendaftaran ini${x.w||d.bayar==="Cash"?"":" dan bukti transfer"} ke admin lewat WhatsApp.</li><li>Admin mengonfirmasi jadwal, lalu Anda mulai belajar.</li></ol></div>
-<div class="ft"><b>Admin: 0851 7200 3369 (Rizqi)</b> · darmahipnoterapi.com · Bandung, Jawa Barat<br>Dokumen ini bukti pengisian formulir, belum merupakan tanda lunas atau jaminan kursi.</div>`;
+<div class="ft"><b>Admin: 0851-7200-3369 (Rizqi)</b> · darmahipnoterapi.com · Bandung, Jawa Barat<br>Dokumen ini bukti pengisian formulir, belum merupakan tanda lunas atau jaminan kursi.</div>`;
 }
 async function makePdf(d,x){
  $("#pdf").innerHTML=tpl(d,x);
