@@ -234,18 +234,18 @@ $("#f").addEventListener("submit",async ev=>{
   pdfDoc=await makePdf(d,x);
   pdfName=`Pendaftaran-DARMA-${d.noReg}-${d.nama.trim().replace(/[^\w]+/g,"_")}.pdf`;
   pdfDoc.save(pdfName);
-  let sent=false,pdfUrl="";
+  let sent=false,pdfUrl="",srvErr="";
   if(GAS_URL.startsWith("http")){
    btn.textContent="Mengirim data…";
    try{
     const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
      body:JSON.stringify({...d,namaLengkap:d.nama,tanggalLahir:d.tglLahir,noWa:d.wa,programNama:x.n,harga:x.p,pdfName,fileName:pdfName,pdfBase64:pdfDoc.output("datauristring").split(",")[1]})});
     const j=await r.json();
-    sent=!!(j.success||j.ok);pdfUrl=j.pdfUrl||"";
+    console.log("Balasan server:",j);sent=!!(j.success||j.ok);pdfUrl=j.pdfUrl||"";srvErr=j.error?String(j.error).slice(0,200):"";
    }catch(e){console.error(e)}
   }
   $("#okNo").textContent=d.noReg;
-  $("#okMsg").textContent=sent?"Data Anda sudah terkirim ke admin DARMA.":"Data belum terkonfirmasi masuk ke admin. Kirim PDF bukti pendaftaran lewat WhatsApp agar admin dapat memprosesnya.";
+  $("#okMsg").textContent=sent?"Data Anda sudah terkirim ke admin DARMA.":"Data belum terkonfirmasi masuk ke admin. Kirim PDF bukti pendaftaran lewat WhatsApp agar admin dapat memprosesnya."+(srvErr?" (Pesan server: "+srvErr+")":"");
   $("#waBtn").href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Kak Rizqi, saya sudah mengisi formulir pendaftaran.\nNo. registrasi: ${d.noReg}\nNama: ${d.nama}\nProgram: ${x.n} (${rpx(x)})\nPembayaran: ${d.bayar}`+(pdfUrl?`\nBukti PDF: ${pdfUrl}`:""));
   f.style.display="none";$("#ok").style.display="block";scrollTo({top:0});
  }catch(e){
