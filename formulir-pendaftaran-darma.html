@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta name="robots" content="noindex, follow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formulir Pendaftaran Pelatihan Privat – DARMA Hipnoterapi</title>
@@ -172,7 +171,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #6AA39B55;border-color
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const GAS_URL="https://script.google.com/macros/s/AKfycbyBXwEl89Vl7F44rmymAPl8vnOpgZK731pIYFkDEW4OFPfZasbpZ9atqkpbAkE8ev4/exec"; // URL Web App Apps Script, isi nanti
+const GAS_URL="https://script.google.com/macros/s/AKfycbyBXwEl89Vl7F44rmymAPl8vnOpgZK731pIYFkDEW4OFPfZasbpZ9atqkpbAkE8ev4/exec"; // URL Web App Apps Script
 const WA="6285172003369";
 const $=s=>document.querySelector(s),rp=n=>"Rp "+n.toLocaleString("id-ID");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -208,7 +207,7 @@ function tpl(d,x){
 <div class="nom">${x.w?"Nominal":"Nominal yang dibayar"}<b>${x.p?rp(x.p):"Diinformasikan admin"}</b></div>
 <p>${x.w?x.pn:d.bayar==="Cash"?"Anda memilih membayar tunai. Admin akan menginformasikan lokasi dan waktu pembayaran. Jika ingin beralih ke transfer, gunakan rekening di atas.":"Mohon transfer sesuai nominal di atas. Setelah transfer, kirim foto bukti transfer beserta bukti pendaftaran ini ke admin lewat WhatsApp agar pembayaran Anda segera kami catat."}</p></div>
 <h3>Langkah berikutnya</h3><ol><li>${x.w?x.s1:d.bayar==="Cash"?"Siapkan pembayaran tunai sesuai nominal program.":"Transfer ke rekening BCA di atas."}</li><li>Kirim bukti pendaftaran ini${x.w||d.bayar==="Cash"?"":" dan bukti transfer"} ke admin lewat WhatsApp.</li><li>Admin mengonfirmasi jadwal, lalu Anda mulai belajar.</li></ol></div>
-<div class="ft"><b>Admin: 0851-7200-3369 (Rizqi)</b> · darmahipnoterapi.com · Bandung, Jawa Barat<br>Dokumen ini bukti pengisian formulir, belum merupakan tanda lunas atau jaminan kursi.</div>`;
+<div class="ft"><b>Admin: 0851 7200 3369 (Rizqi)</b> · darmahipnoterapi.com · Bandung, Jawa Barat<br>Dokumen ini bukti pengisian formulir, belum merupakan tanda lunas atau jaminan kursi.</div>`;
 }
 async function makePdf(d,x){
  $("#pdf").innerHTML=tpl(d,x);
@@ -235,18 +234,19 @@ $("#f").addEventListener("submit",async ev=>{
   pdfDoc=await makePdf(d,x);
   pdfName=`Pendaftaran-DARMA-${d.noReg}-${d.nama.trim().replace(/[^\w]+/g,"_")}.pdf`;
   pdfDoc.save(pdfName);
-  let sent=false;
+  let sent=false,pdfUrl="";
   if(GAS_URL.startsWith("http")){
    btn.textContent="Mengirim data…";
    try{
-    await fetch(GAS_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},
-     body:JSON.stringify({...d,programNama:x.n,harga:x.p,pdfName,pdfBase64:pdfDoc.output("datauristring").split(",")[1]})});
-    sent=true;
+    const r=await fetch(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+     body:JSON.stringify({...d,namaLengkap:d.nama,tanggalLahir:d.tglLahir,noWa:d.wa,programNama:x.n,harga:x.p,pdfName,fileName:pdfName,pdfBase64:pdfDoc.output("datauristring").split(",")[1]})});
+    const j=await r.json();
+    sent=!!(j.success||j.ok);pdfUrl=j.pdfUrl||"";
    }catch(e){console.error(e)}
   }
   $("#okNo").textContent=d.noReg;
-  $("#okMsg").textContent=sent?"Data Anda sudah terkirim ke admin DARMA.":"Data belum terkirim otomatis. Kirim PDF bukti pendaftaran lewat WhatsApp agar admin dapat memprosesnya.";
-  $("#waBtn").href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Kak Rizqi, saya sudah mengisi formulir pendaftaran.\nNo. registrasi: ${d.noReg}\nNama: ${d.nama}\nProgram: ${x.n} (${rpx(x)})\nPembayaran: ${d.bayar}`);
+  $("#okMsg").textContent=sent?"Data Anda sudah terkirim ke admin DARMA.":"Data belum terkonfirmasi masuk ke admin. Kirim PDF bukti pendaftaran lewat WhatsApp agar admin dapat memprosesnya.";
+  $("#waBtn").href=`https://wa.me/${WA}?text=`+encodeURIComponent(`Halo Kak Rizqi, saya sudah mengisi formulir pendaftaran.\nNo. registrasi: ${d.noReg}\nNama: ${d.nama}\nProgram: ${x.n} (${rpx(x)})\nPembayaran: ${d.bayar}`+(pdfUrl?`\nBukti PDF: ${pdfUrl}`:""));
   f.style.display="none";$("#ok").style.display="block";scrollTo({top:0});
  }catch(e){
   console.error(e);err.textContent="PDF gagal dibuat. Periksa koneksi internet, lalu coba kirim lagi.";err.hidden=false;
