@@ -87,14 +87,14 @@
   .check-row:last-child { border-bottom: none; }
   .check-row:nth-child(even) { background: var(--cream); }
   .check-mark { flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--sage); color: var(--white); display: flex; align-items: center; justify-content: center; font-size: 13px; }
-  .check-content h4 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--charcoal); margin-bottom: 4px; }
+  .check-content h4, .check-content h3 { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-weight: 400; color: var(--charcoal); margin-bottom: 4px; }
   .check-content p { font-size: 13px !important; line-height: 1.7 !important; color: rgba(45,58,52,0.6) !important; font-weight: 300; margin-bottom: 0 !important; }
   .related { background: var(--cream); }
   .related-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 40px; }
   .related-card { background: var(--white); border: 1px solid rgba(79,107,88,0.12); border-radius: 4px; padding: 28px 26px; text-decoration: none; display: block; transition: border-color 0.25s, transform 0.25s; }
   .related-card:hover { border-color: var(--sage); transform: translateY(-2px); }
   .related-card span.rc-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); font-weight: 600; }
-  .related-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--charcoal); margin-top: 10px; line-height: 1.3; }
+  .related-card h4, .related-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--charcoal); margin-top: 10px; line-height: 1.3; }
   .cta-section { background: var(--sage); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; }
   .cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% 50%, rgba(45,58,52,0.4) 0%, transparent 70%); pointer-events: none; }
   .cta-label { font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(242,238,230,0.55); font-weight: 500; display: block; margin-bottom: 24px; position: relative; }
@@ -122,7 +122,8 @@
 
 <a class="floating-wa" href="https://wa.me/6285172003369" target="_blank" title="Chat WhatsApp">💬</a>
 
-<section class="article-hero">
+
+<main id="main"><section class="article-hero">
   <p class="breadcrumb"><a href="/">Pelatihan Hipnoterapi Bandung</a> &nbsp;/&nbsp; <a href="/blog/">Blog</a> &nbsp;/&nbsp; Panduan</p>
   <p class="article-eyebrow">Panduan Memilih Pelatihan</p>
   <h1>Panduan Memilih Tempat<br><em>Pelatihan Hipnoterapi</em> Terbaik di Bandung</h1>
@@ -141,42 +142,42 @@
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Terhubung dengan Asosiasi Resmi</h4>
+          <h3>Terhubung dengan Asosiasi Resmi</h3>
           <p>Pastikan lembaga membimbing peserta hingga sidang kompetensi PRAHIPTI, bukan hanya sertifikat tanda hadir.</p>
         </div>
       </div>
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Rekam Jejak Instruktur</h4>
+          <h3>Rekam Jejak Instruktur</h3>
           <p>Cek pengalaman klinis, status keanggotaan asosiasi, dan testimoni alumni yang bisa diverifikasi.</p>
         </div>
       </div>
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Kurikulum Berjenjang yang Jelas</h4>
+          <h3>Kurikulum Berjenjang yang Jelas</h3>
           <p>Materi seharusnya terstruktur dari fondasi (Basic) hingga teknik lanjutan (Professional), bukan langsung ke praktik tanpa dasar.</p>
         </div>
       </div>
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Format Belajar yang Sesuai</h4>
+          <h3>Format Belajar yang Sesuai</h3>
           <p>Pertimbangkan apakah format privat atau kelas massal lebih cocok dengan gaya belajar dan jadwal Anda.</p>
         </div>
       </div>
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Kesempatan Praktik Nyata</h4>
+          <h3>Kesempatan Praktik Nyata</h3>
           <p>Pelatihan berkualitas memberi ruang praktik langsung menangani kasus, bukan hanya teori di kelas.</p>
         </div>
       </div>
       <div class="check-row">
         <div class="check-mark">✓</div>
         <div class="check-content">
-          <h4>Transparansi Biaya & Proses</h4>
+          <h3>Transparansi Biaya & Proses</h3>
           <p>Lembaga yang kredibel terbuka soal biaya, durasi, dan tahapan sertifikasi sejak konsultasi awal.</p>
         </div>
       </div>
@@ -202,11 +203,11 @@
     <div class="related-grid">
       <a class="related-card" href="/pelatihan-hipnoterapi-bandung">
         <span class="rc-label">Program</span>
-        <h4>Pelatihan Hipnoterapi Bandung — Sertifikasi CHt Resmi</h4>
+        <h3>Pelatihan Hipnoterapi Bandung — Sertifikasi CHt Resmi</h3>
       </a>
       <a class="related-card" href="/blog/apa-itu-prahipti">
         <span class="rc-label">Sertifikasi</span>
-        <h4>Apa Itu PRAHIPTI dan Kenapa Sertifikasinya Penting?</h4>
+        <h3>Apa Itu PRAHIPTI dan Kenapa Sertifikasinya Penting?</h3>
       </a>
     </div>
   </div>
@@ -231,6 +232,7 @@
 <strong>Langkah berikutnya</strong><br>
 Lihat <a href="/biaya-pelatihan-hipnoterapi-bandung">biaya pelatihan hipnoterapi di Bandung</a>, cek <a href="/jadwal-pelatihan-hipnoterapi">jadwal pelatihan terbaru</a>, atau pelajari <a href="/sertifikasi-hipnoterapi">sertifikasi hipnoterapi resmi</a> dan <a href="/pelatihan-hipnoterapi-bandung">program pelatihannya</a>.
 </aside>
+</main>
 <footer>
   <p class="footer-brand">Pelatihan Hipnoterapi Bandung</p>
   <p class="footer-tagline">Sertifikasi Certified Hypnotherapist (CHt) Resmi</p>
