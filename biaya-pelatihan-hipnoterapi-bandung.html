@@ -70,7 +70,7 @@
   .factor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; border: 1px solid rgba(79,107,88,0.12); }
   .factor-item { background: var(--white); border-right: 1px solid rgba(79,107,88,0.12); border-bottom: 1px solid rgba(79,107,88,0.12); padding: 30px 28px; }
   .factor-item:nth-child(2n) { border-right: none; }
-  .factor-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
+  .factor-item h4, .factor-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
   .factor-item p { font-size: 13px; line-height: 1.75; color: rgba(45,58,52,0.6); font-weight: 300; }
 
   /* ---- PACKAGE CARDS ---- */
@@ -79,13 +79,13 @@
   .package-card { background: var(--white); border-right: 1px solid rgba(79,107,88,0.12); padding: 36px 28px; text-align: center; }
   .package-card:last-child { border-right: none; }
   .package-card .pc-level { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); font-weight: 700; margin-bottom: 12px; }
-  .package-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
+  .package-card h4, .package-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
   .package-card .pc-price { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--charcoal-deep); margin-bottom: 6px; }
   .package-card .pc-price span { font-size: 11px; color: rgba(45,58,52,0.5); font-family: 'Manrope', sans-serif; }
   .package-card p { font-size: 12.5px; line-height: 1.7; color: rgba(45,58,52,0.6); font-weight: 300; margin-top: 12px; }
 
   .faq-item { background: var(--white); border: 1px solid rgba(79,107,88,0.12); border-radius: 4px; padding: 24px 28px; margin-bottom: 14px; }
-  .faq-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
+  .faq-item h4, .faq-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
   .faq-item p { font-size: 13.5px; line-height: 1.75; color: rgba(45,58,52,0.65); font-weight: 300; }
 
   .cta-section { background: var(--sage); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; }
@@ -124,7 +124,8 @@
 
 <a class="floating-wa" href="https://wa.me/6285172003369" target="_blank" title="Chat WhatsApp">💬</a>
 
-<section class="hero">
+
+<main id="main"><section class="hero">
   <p class="hero-eyebrow">Investasi Sertifikasi Profesional</p>
   <h1>Biaya Pelatihan<br><em>Hipnoterapi</em> Bandung</h1>
   <p class="hero-sub">Investasi yang sepadan dengan sertifikasi resmi PRAHIPTI dan bimbingan privat dari instruktur berpengalaman.</p>
@@ -139,19 +140,19 @@
     <p class="section-desc">Biaya pelatihan hipnoterapi bervariasi tergantung beberapa faktor berikut.</p>
     <div class="factor-grid">
       <div class="factor-item">
-        <h4>Jenjang yang Diambil</h4>
+        <h3>Jenjang yang Diambil</h3>
         <p>Basic, Advance, dan Professional memiliki cakupan materi dan durasi berbeda, sehingga investasinya juga berbeda.</p>
       </div>
       <div class="factor-item">
-        <h4>Format Belajar</h4>
+        <h3>Format Belajar</h3>
         <p>Format privat satu-satu umumnya memberi perhatian lebih personal dibanding kelas berkelompok.</p>
       </div>
       <div class="factor-item">
-        <h4>Cakupan Sertifikasi</h4>
+        <h3>Cakupan Sertifikasi</h3>
         <p>Sebagian program menyertakan biaya sidang kompetensi PRAHIPTI, sebagian lain memisahkannya.</p>
       </div>
       <div class="factor-item">
-        <h4>Jumlah & Intensitas Sesi</h4>
+        <h3>Jumlah & Intensitas Sesi</h3>
         <p>Semakin banyak sesi pendampingan langsung, biasanya semakin besar pula investasi yang dibutuhkan.</p>
       </div>
     </div>
@@ -170,19 +171,19 @@
     <div class="package-grid">
       <div class="package-card">
         <span class="pc-level">Level 01</span>
-        <h4>Basic</h4>
+        <h3>Basic</h3>
         <div class="pc-price">Rp [xxx] <span>/ program</span></div>
         <p>Fondasi dasar hipnoterapi, format privat.</p>
       </div>
       <div class="package-card">
         <span class="pc-level">Level 02</span>
-        <h4>Advance</h4>
+        <h3>Advance</h3>
         <div class="pc-price">Rp [xxx] <span>/ program</span></div>
         <p>Penanganan kasus nyata, lanjutan dari Basic.</p>
       </div>
       <div class="package-card">
         <span class="pc-level">Level 03</span>
-        <h4>Professional</h4>
+        <h3>Professional</h3>
         <div class="pc-price">Rp [xxx] <span>/ program</span></div>
         <p>Teknik lanjutan hingga persiapan sertifikasi CHt.</p>
       </div>
@@ -197,15 +198,15 @@
     <div class="divider"></div>
     <div class="narrow">
       <div class="faq-item">
-        <h4>Apa saja yang memengaruhi biaya pelatihan?</h4>
+        <h3>Apa saja yang memengaruhi biaya pelatihan?</h3>
         <p>Jenjang yang diambil, format belajar (privat/kelompok), jumlah sesi, dan cakupan materi adalah faktor utama.</p>
       </div>
       <div class="faq-item">
-        <h4>Apakah biaya sudah termasuk sertifikasi PRAHIPTI?</h4>
+        <h3>Apakah biaya sudah termasuk sertifikasi PRAHIPTI?</h3>
         <p>Biaya sidang kompetensi PRAHIPTI umumnya terpisah dari biaya pelatihan karena diselenggarakan langsung oleh asosiasi. Rincian cakupan biaya dikonfirmasi saat konsultasi awal.</p>
       </div>
       <div class="faq-item">
-        <h4>Apakah tersedia opsi cicilan?</h4>
+        <h3>Apakah tersedia opsi cicilan?</h3>
         <p>[Isi kebijakan cicilan Anda — jawaban spesifik & pasti jauh lebih mudah dikutip AI dibanding "hubungi kami"]</p>
       </div>
     </div>
@@ -225,6 +226,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <p class="footer-brand">Pelatihan Hipnoterapi Bandung</p>
   <p class="footer-tagline">Sertifikasi Certified Hypnotherapist (CHt) Resmi</p>

@@ -70,7 +70,7 @@
   .flex-item { background: var(--white); border-right: 1px solid rgba(79,107,88,0.12); padding: 32px 26px; text-align: center; }
   .flex-item:last-child { border-right: none; }
   .flex-item .fi-icon { font-size: 24px; margin-bottom: 14px; display: block; }
-  .flex-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 8px; }
+  .flex-item h4, .flex-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 8px; }
   .flex-item p { font-size: 12.5px; line-height: 1.7; color: rgba(45,58,52,0.6); font-weight: 300; }
 
   .slot-section { background: var(--cream); }
@@ -83,7 +83,7 @@
   .slot-badge.limited { background: rgba(205,185,163,0.35); color: #8a6d4a; }
 
   .faq-item { background: var(--white); border: 1px solid rgba(79,107,88,0.12); border-radius: 4px; padding: 24px 28px; margin-bottom: 14px; }
-  .faq-item h4 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
+  .faq-item h4, .faq-item h3 { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-weight: 400; color: var(--charcoal); margin-bottom: 10px; }
   .faq-item p { font-size: 13.5px; line-height: 1.75; color: rgba(45,58,52,0.65); font-weight: 300; }
 
   .cta-section { background: var(--sage); padding: 100px 24px; text-align: center; position: relative; overflow: hidden; }
@@ -122,7 +122,8 @@
 
 <a class="floating-wa" href="https://wa.me/6285172003369" target="_blank" title="Chat WhatsApp">💬</a>
 
-<section class="hero">
+
+<main id="main"><section class="hero">
   <p class="hero-eyebrow">Jadwal & Pendaftaran</p>
   <h1>Jadwal Pelatihan<br><em>Hipnoterapi</em> Bandung</h1>
   <p class="hero-sub">Format privat dengan penjadwalan fleksibel — disesuaikan dengan kesibukan dan kesiapan Anda.</p>
@@ -138,17 +139,17 @@
     <div class="flex-grid">
       <div class="flex-item">
         <span class="fi-icon">🌅</span>
-        <h4>Pagi / Siang / Malam</h4>
+        <h3>Pagi / Siang / Malam</h3>
         <p>Sesi bisa dijadwalkan pada waktu yang paling sesuai dengan rutinitas Anda.</p>
       </div>
       <div class="flex-item">
         <span class="fi-icon">📅</span>
-        <h4>Weekday atau Weekend</h4>
+        <h3>Weekday atau Weekend</h3>
         <p>Cocok bagi yang bekerja penuh waktu dan hanya bisa belajar di akhir pekan.</p>
       </div>
       <div class="flex-item">
         <span class="fi-icon">🔄</span>
-        <h4>Jadwal Disepakati Bersama</h4>
+        <h3>Jadwal Disepakati Bersama</h3>
         <p>Ditentukan langsung antara Anda dan instruktur, bukan jadwal baku dari lembaga.</p>
       </div>
     </div>
@@ -195,15 +196,15 @@
     <div class="divider"></div>
     <div class="narrow">
       <div class="faq-item">
-        <h4>Apakah jadwal bisa disesuaikan dengan kesibukan saya?</h4>
+        <h3>Apakah jadwal bisa disesuaikan dengan kesibukan saya?</h3>
         <p>Ya. Format privat memungkinkan jadwal sesi disepakati langsung antara peserta dan instruktur.</p>
       </div>
       <div class="faq-item">
-        <h4>Berapa lama sebelum mulai saya harus mendaftar?</h4>
+        <h3>Berapa lama sebelum mulai saya harus mendaftar?</h3>
         <p>Pendaftaran bisa dilakukan kapan saja, dan jadwal mulai disesuaikan dengan ketersediaan instruktur dan peserta.</p>
       </div>
       <div class="faq-item">
-        <h4>Apakah ada jadwal tetap setiap bulan?</h4>
+        <h3>Apakah ada jadwal tetap setiap bulan?</h3>
         <p>Tidak ada jadwal kelas tetap setiap bulan karena format pelatihan bersifat privat — jadwal mulai ditentukan berdasarkan kesepakatan peserta dan instruktur, bukan kalender kelas massal.</p>
       </div>
     </div>
@@ -223,6 +224,7 @@
   </div>
 </section>
 
+</main>
 <footer>
   <p class="footer-brand">Pelatihan Hipnoterapi Bandung</p>
   <p class="footer-tagline">Sertifikasi Certified Hypnotherapist (CHt) Resmi</p>
