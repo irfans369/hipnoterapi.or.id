@@ -15,8 +15,8 @@
     mulai: "",
     berakhir: "",
 
-    link: "https://hipnoterapi.or.id/", // halaman yang dipromosikan
-    bukaDiTabBaru: true,
+    link: "https://hipnoterapi.or.id/pelatihan-hipnoterapi-bandung", // halaman yang dipromosikan
+    bukaDiTabBaru: false,
 
     // Mode 1 — pakai GAMBAR (isi path/URL gambar, mis. "/img/banner-promo.jpg").
     // Kosongkan "" untuk memakai Mode 2 (teks).
