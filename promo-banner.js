@@ -16,11 +16,11 @@
     berakhir: "",
 
     link: "https://hipnoterapi.or.id/", // halaman yang dipromosikan
-    bukaDiTabBaru: false,
+    bukaDiTabBaru: true,
 
     // Mode 1 — pakai GAMBAR (isi path/URL gambar, mis. "/img/banner-promo.jpg").
     // Kosongkan "" untuk memakai Mode 2 (teks).
-    gambar: "https://hipnoterapi.or.id/media/banner_darma_web.jpg",
+    gambar: "/media/banner_darma_web.jpg",
     gambarAlt: "Promo Hipnoterapi Bandung",
 
     // Mode 2 — pakai TEKS (dipakai jika gambar kosong)
